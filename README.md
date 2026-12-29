@@ -30,7 +30,7 @@ creative-portfolio/
         ├── previews/                  # 预览图与三代版本对比图
         ├── v1/index.html              # V1 初版（蓝紫雾气初版，1.25 MB）
         ├── v2/index.html              # V2 蓝紫梦光（樱粉冰蓝完全体，1.77 MB）
-        └── v3/index.html              # V3 声境鎏光（最新终版，含电影原声与自定义 BGM，5.03 MB）
+        └── v3/index.html              # V3 声境鎏光（最新终版，含电影原声与自定义 BGM，5.12 MB）
 ```
 
 ## 🚀 小白三种用法
