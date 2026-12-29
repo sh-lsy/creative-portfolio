@@ -27,7 +27,7 @@
 
 <img src="./previews/v3_mobile.jpg" width="320" alt="V3 手机竖屏实机效果" />
 
-## 小白与开发者怎么用？
+## 零门槛与源码二创怎么用？
 
 1. **直接体验 / 一键克隆离线跑**：点上方 V3 在线链接，或 `git clone https://github.com/sh-lsy/creative-portfolio.git` 后直接双击 `v3/index.html` 打开；点右上角 **`ATELIER`** 上传你们喜欢的背景音乐、修改收件人/祝词/星海配色、上传 6–18 张照片，再点「导出不可编辑礼盒」发送给对方。
 2. **偏爱樱粉冰蓝浪漫风**：可以直接体验或下载 [V2 蓝紫梦光](./v2/)。

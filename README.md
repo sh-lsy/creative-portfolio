@@ -3,7 +3,7 @@
 收录用 AI 协同创作的 **离线单文件 HTML 互动作品**——无需安装任何环境，下载双击就能玩，也能通过 GitHub Pages 直接在线打开。
 
 - 🌐 **在线作品集首页**：<https://sh-lsy.github.io/creative-portfolio/>
-- 🤖 **小白 3 步玩转豆包指南**：[DOUBAO_GUIDE.md](./DOUBAO_GUIDE.md)
+- 🤖 **零门槛 3 步玩转豆包指南**：[DOUBAO_GUIDE.md](./DOUBAO_GUIDE.md)
 
 ## 📂 已收录作品
 
@@ -22,7 +22,7 @@ creative-portfolio/
 ├── .nojekyll                          # 禁用 Jekyll，原样托管静态作品
 ├── index.html                         # GitHub Pages 作品集导航首页
 ├── README.md                          # 仓库总览
-├── DOUBAO_GUIDE.md                    # 小白通用「丢进豆包」指南
+├── DOUBAO_GUIDE.md                    # 零门槛通用「丢进豆包」指南
 └── works/
     └── 2026-12-star-rail-2027/
         ├── README.md                  # 作品说明、V1→V2→V3 三代进化、定制与魔改教程
@@ -36,7 +36,7 @@ creative-portfolio/
         └── v3/index.html              # V3 声境鎏光（最新终版，含电影原声与自定义 BGM，5.12 MB）
 ```
 
-## 🚀 小白与开发者三种用法
+## 🚀 零门槛与源码二创三种用法
 
 1. **直接玩 / 一键克隆离线跑**：点上面的「在线体验」链接，或 `git clone https://github.com/sh-lsy/creative-portfolio.git` 后直接双击 `v3/index.html` 用浏览器打开（支持手机与电脑，完全离线可用）。
 2. **一分钟改字、换图、换歌**：打开 V3 页面 → 点右上角 **`ATELIER`** → 上传自定义背景音乐、修改收件人/祝词/配色、上传照片 → 点「导出不可编辑礼盒」，把生成的新 HTML 发给朋友或另一半。
