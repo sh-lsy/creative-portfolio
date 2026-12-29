@@ -25,16 +25,19 @@ creative-portfolio/
 ├── DOUBAO_GUIDE.md                    # 小白通用「丢进豆包」指南
 └── works/
     └── 2026-12-star-rail-2027/
-        ├── README.md                  # 作品说明、V1→V2→V3 三代进化、定制教程
-        ├── DOUBAO_PROMPT.md           # 可直接复制发给豆包的复刻/改版提示词
+        ├── README.md                  # 作品说明、V1→V2→V3 三代进化、定制与魔改教程
+        ├── DOUBAO_PROMPT.md           # 豆包网页版复刻提示词 & 拉取本地魔改指令
+        ├── build.mjs                  # 零冗余重编脚本（修改 src/ 后一键重打 v3/index.html）
+        ├── package.json
+        ├── src/                       # V3 可读模块化源码（纯文本，约 450 KB）
         ├── previews/                  # 预览图与三代版本对比图
         ├── v1/index.html              # V1 初版（蓝紫雾气初版，1.25 MB）
         ├── v2/index.html              # V2 蓝紫梦光（樱粉冰蓝完全体，1.77 MB）
         └── v3/index.html              # V3 声境鎏光（最新终版，含电影原声与自定义 BGM，5.12 MB）
 ```
 
-## 🚀 小白三种用法
+## 🚀 小白与开发者三种用法
 
-1. **直接玩**：点上面的「在线体验」链接，或在仓库下载 `index.html` 用浏览器双击打开（支持手机与电脑，完全离线可用）。
+1. **直接玩 / 一键克隆离线跑**：点上面的「在线体验」链接，或 `git clone https://github.com/sh-lsy/creative-portfolio.git` 后直接双击 `v3/index.html` 用浏览器打开（支持手机与电脑，完全离线可用）。
 2. **一分钟改字、换图、换歌**：打开 V3 页面 → 点右上角 **`ATELIER`** → 上传自定义背景音乐、修改收件人/祝词/配色、上传照片 → 点「导出不可编辑礼盒」，把生成的新 HTML 发给朋友或另一半。
-3. **丢进豆包做自己的同款**：打开对应作品里的 `DOUBAO_PROMPT.md`，**复制提示词 + 附带 `previews/` 里的截图发给豆包**，就能生成专属于你的版本（见 [DOUBAO_GUIDE.md](./DOUBAO_GUIDE.md)）。
+3. **豆包带图二创 / 拉取仓库魔改**：打开 [作品集首页](https://sh-lsy.github.io/creative-portfolio/) 可一键复制提示词与参考截图直接 `Ctrl+V` 发给豆包；也可复制「拉取仓库本地魔改指令」交给豆包/Trae/Cursor 修改 `src/` 并执行 `npm install && npm run build` 重编（详见 [DOUBAO_GUIDE.md](./DOUBAO_GUIDE.md)）。

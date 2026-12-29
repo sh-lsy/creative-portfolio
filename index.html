@@ -7,7 +7,7 @@
 <style>
   :root{
     --bg:#05070f; --card:#0c1120; --line:rgba(243,217,164,.22); --line-hi:rgba(243,217,164,.62);
-    --gold:#f3d9a4; --gold-deep:#c99c52; --ice:#eaf2ff; --muted:rgba(234,242,255,.62);
+    --gold:#f3d9a4; --gold-deep:#c99c52; --ice:#eaf2ff; --muted:rgba(234,242,255,.64);
     --serif:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong","Georgia",serif;
     --sans:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
   }
@@ -20,7 +20,7 @@
     font-family:var(--sans); -webkit-font-smoothing:antialiased;
   }
   .wrap{width:min(1080px, 92vw); margin:0 auto; padding:56px 0 84px}
-  header{text-align:center; margin-bottom:52px}
+  header{text-align:center; margin-bottom:48px}
   .kicker{font-family:Georgia,serif; font-size:11px; letter-spacing:.42em; color:var(--gold); opacity:.9}
   h1{
     margin:16px 0 14px; font-family:var(--serif); font-size:clamp(30px,4.8vw,48px);
@@ -28,7 +28,7 @@
     background:linear-gradient(180deg,#fffdf5 0%,#f5ddb0 55%,#cf9f52 100%);
     -webkit-background-clip:text; background-clip:text; color:transparent;
   }
-  .lead{margin:0 auto; max-width:620px; font-size:14.5px; line-height:1.9; color:var(--muted)}
+  .lead{margin:0 auto; max-width:650px; font-size:14.5px; line-height:1.9; color:var(--muted)}
   .card{
     display:grid; grid-template-columns:1.15fr 1fr; gap:0; overflow:hidden; border-radius:18px;
     background:linear-gradient(155deg, rgba(16,22,40,.92), rgba(7,10,20,.96));
@@ -53,7 +53,7 @@
   .actions{display:flex; flex-wrap:wrap; gap:10px}
   .btn{
     display:inline-flex; align-items:center; justify-content:center; gap:6px;
-    padding:10px 20px; border-radius:999px; font-size:13px; letter-spacing:.12em;
+    padding:10px 18px; border-radius:999px; font-size:13px; letter-spacing:.1em;
     text-decoration:none; cursor:pointer; transition:all .25s ease; border:1px solid var(--line);
     color:var(--ice); background:rgba(255,255,255,.03); font-family:var(--serif);
   }
@@ -63,55 +63,72 @@
     background:linear-gradient(120deg, rgba(243,217,164,.26), rgba(201,156,82,.14));
   }
   .btn.primary:hover{box-shadow:0 0 24px rgba(243,217,164,.26)}
+  .btn.sm{padding:6px 12px; font-size:11.5px; letter-spacing:.06em}
   .strip{margin-top:26px; display:grid; grid-template-columns:repeat(3,1fr); gap:14px}
-  .tile{border-radius:12px; overflow:hidden; border:1px solid rgba(243,217,164,.16); background:#070a14}
+  .tile{border-radius:12px; overflow:hidden; border:1px solid rgba(243,217,164,.16); background:#05070f; display:flex; flex-direction:column}
   .tile img{width:100%; height:190px; object-fit:cover; display:block}
-  .tile span{display:block; padding:9px 12px; font-size:12px; letter-spacing:.08em; color:var(--muted)}
-  .doubao{
-    margin-top:42px; padding:26px 30px; border-radius:16px;
-    border:1px solid rgba(243,217,164,.22); background:rgba(12,17,32,.72);
+  .tile img.contain{object-fit:contain; padding:6px; background:#05070f}
+  .tile span{display:block; padding:9px 12px; font-size:12px; letter-spacing:.08em; color:var(--muted); border-top:1px solid rgba(243,217,164,.08)}
+
+  .hub{margin-top:42px; display:grid; grid-template-columns:1.15fr 1fr; gap:18px}
+  .panel{
+    padding:24px 26px; border-radius:16px;
+    border:1px solid rgba(243,217,164,.22); background:rgba(12,17,32,.76);
+    display:flex; flex-direction:column; justify-content:space-between; gap:14px;
   }
-  .doubao h3{margin:0 0 8px; font-family:var(--serif); font-size:18px; letter-spacing:.14em; color:var(--gold)}
-  .doubao p{margin:0 0 14px; font-size:13.5px; line-height:1.85; color:var(--muted)}
-  footer{margin-top:52px; text-align:center; font-size:12px; letter-spacing:.12em; color:rgba(234,242,255,.42)}
+  .panel h3{margin:0 0 6px; font-family:var(--serif); font-size:17.5px; letter-spacing:.12em; color:var(--gold)}
+  .panel p{margin:0; font-size:13.2px; line-height:1.8; color:var(--muted)}
+  .step-lbl{font-size:11.5px; letter-spacing:.12em; color:rgba(184,220,255,.85); margin:12px 0 8px}
+  .shot-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+  .shot-card{border-radius:11px; overflow:hidden; border:1px solid rgba(243,217,164,.20); background:#070b16}
+  .shot-card img{width:100%; height:112px; object-fit:cover; display:block; cursor:pointer}
+  .shot-ops{display:flex; gap:6px; padding:8px; justify-content:center; flex-wrap:wrap}
+  .code-box{
+    margin-top:10px; padding:11px 13px; border-radius:10px; font-family:ui-monospace,Consolas,monospace;
+    font-size:11.5px; line-height:1.75; color:#d7e7ff; background:rgba(4,7,16,.85);
+    border:1px solid rgba(184,220,255,.20); overflow-x:auto; white-space:pre;
+  }
+  footer{margin-top:52px; text-align:center; font-size:12px; letter-spacing:.12em; color:rgba(234,242,255,.46)}
   footer a{color:var(--gold); text-decoration:none}
   #toast{
-    position:fixed; left:50%; bottom:28px; transform:translate(-50%,16px);
-    padding:9px 20px; border-radius:999px; font-size:13px; letter-spacing:.1em;
-    background:rgba(10,15,28,.92); border:1px solid var(--gold); color:#fff6df;
-    opacity:0; pointer-events:none; transition:all .3s ease;
+    position:fixed; left:50%; bottom:28px; transform:translate(-50%,16px); z-index:99;
+    padding:10px 22px; border-radius:999px; font-size:13px; letter-spacing:.08em;
+    background:rgba(10,15,28,.95); border:1px solid var(--gold); color:#fff6df;
+    box-shadow:0 12px 32px rgba(0,0,0,.5); opacity:0; pointer-events:none; transition:all .28s ease;
   }
   #toast.on{opacity:1; transform:translate(-50%,0)}
-  @media (max-width:820px){
-    .card{grid-template-columns:1fr}
-    .strip{grid-template-columns:1fr}
+  @media (max-width:860px){
+    .card,.strip,.hub{grid-template-columns:1fr}
     .info{padding:24px 22px}
+  }
+  @media (max-width:480px){
+    .shot-grid{grid-template-columns:1fr}
   }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <div class="kicker">SH-LSY · CREATIVE PORTFOLIO</div>
+    <div class="kicker">SH-LSY · CREATIVE PORTFOLIO · MIT OPEN SOURCE</div>
     <h1>创意交互作品集</h1>
-    <p class="lead">所有作品均为<strong>离线单文件 HTML</strong>，打开即玩、零环境依赖。支持在右上角 <code>ATELIER</code> 改字、换照片、<strong>上传自定义背景音乐</strong>并一键导出专属礼盒，也可以复制提示词丢进豆包做同款。</p>
+    <p class="lead">所有作品均为<strong>免费 MIT 开源离线单文件 HTML</strong>，打开即玩、零环境依赖，后续有灵感会持续更新。既可以直接体验定制并<strong>上传自定义背景音乐</strong>，也可以用豆包一键二创或拉取仓库本地魔改。</p>
   </header>
 
   <article class="card">
     <div class="media">
-      <span class="badge">NO.01 · 2027 跨年特辑 · V3</span>
+      <span class="badge">2027 跨年特辑 · V3 声境鎏光</span>
       <img src="works/2026-12-star-rail-2027/previews/v3_wish.jpg" alt="星轨雪国列车 V3 声境鎏光">
     </div>
     <div class="info">
       <div>
         <div class="date">2026.12 · THREE.JS SINGLE FILE</div>
         <h2>星轨雪国列车 · 开往 2027</h2>
-        <p class="desc">完整收录三代进化：<strong>V1 初版</strong> → <strong>V2 蓝紫梦光</strong> → <strong>V3 声境鎏光</strong>。V3 采用墨蓝黑配香槟金高定视觉、22 秒零点倒数蜕变与 12 发焰火齐射，内嵌冬日电影原声、<strong>强化分幕列车声场</strong>（节律喷汽、清晰轮轨、破云回声汽笛、点击列车鸣笛吐汽）与絮状蒸汽粒子，并在 <code>ATELIER</code> 新增<strong>自定义背景音乐离线导出</strong>。</p>
+        <p class="desc">收录三代演进：<strong>V1 初版</strong> → <strong>V2 蓝紫梦光</strong> → <strong>V3 声境鎏光</strong>。V3 内嵌冬日电影原声、<strong>强化分幕列车声场</strong>（节律喷汽、清晰轮轨、破云回声汽笛、点击列车鸣笛吐汽），搭配冷月钻石微闪雪地、立体冷杉林、总站冰棱花环与絮状蒸汽，并在 <code>ATELIER</code> 支持<strong>上传自定义背景音乐一键离线导出</strong>。</p>
         <div class="tags">
           <span class="tag">电影原声 + 自定义 BGM</span>
           <span class="tag">强化列车声场</span>
           <span class="tag">点列车鸣笛彩蛋</span>
-          <span class="tag">絮状蒸汽 &amp; 零点仪式</span>
+          <span class="tag">梦幻雪夜精雕</span>
           <span class="tag">离线单文件 5.12 MB</span>
         </div>
       </div>
@@ -119,57 +136,152 @@
         <a class="btn primary" href="works/2026-12-star-rail-2027/v3/">▶ 体验 V3 声境鎏光</a>
         <a class="btn" href="works/2026-12-star-rail-2027/v2/">V2 蓝紫梦光</a>
         <a class="btn" href="works/2026-12-star-rail-2027/v1/">V1 初版</a>
-        <a class="btn" href="https://github.com/sh-lsy/creative-portfolio/tree/main/works/2026-12-star-rail-2027">查看详情</a>
+        <a class="btn" href="https://github.com/sh-lsy/creative-portfolio/tree/main/works/2026-12-star-rail-2027">仓库源码</a>
       </div>
     </div>
   </article>
 
   <div class="strip">
-    <div class="tile"><img src="works/2026-12-star-rail-2027/previews/v1_v2_v3_evolution.jpg" alt="V1→V2→V3 三代进化"><span>V1 初版 → V2 蓝紫梦光 → V3 声境鎏光</span></div>
-    <div class="tile"><img src="works/2026-12-star-rail-2027/previews/v3_steam_atelier.jpg" alt="絮状蒸汽发车与自定义配乐"><span>V3 絮状蒸汽发车 &amp; ATELIER 自定义配乐</span></div>
-    <div class="tile"><img src="works/2026-12-star-rail-2027/previews/v3_six_scenes.jpg" alt="六幕精选"><span>六幕精选：登车牌 / 仪式 / 拍立得画廊</span></div>
+    <div class="tile"><img class="contain" src="works/2026-12-star-rail-2027/previews/v1_v2_v3_evolution.jpg" alt="V1→V2→V3 三代进化"><span>V1 初版 → V2 蓝紫梦光 → V3 声境鎏光</span></div>
+    <div class="tile"><img class="contain" src="works/2026-12-star-rail-2027/previews/v3_steam_atelier.jpg" alt="雪夜精雕总站与自定义配乐"><span>V3 梦幻雪夜总站 &amp; ATELIER 自定义配乐</span></div>
+    <div class="tile"><img src="works/2026-12-star-rail-2027/previews/v3_six_scenes.jpg" alt="六幕精选"><span>六幕精选：登车牌 / 零点仪式 / 拍立得画廊</span></div>
   </div>
 
-  <section class="doubao">
-    <h3>✦ 小白怎么 1 分钟玩转同款？</h3>
-    <p>V3 成品内嵌了 3D 模型、思源宋体与电影原声（共 5.12 MB），直接全文粘贴会超出对话框上限。推荐两种零门槛玩法：<strong>① 直接打开 V3 点右上角 <code>ATELIER</code> 改字、传照片、换背景音乐一键导出</strong>；<strong>② 复制精简提示词 + 附带截图一起丢进豆包</strong>，1 分钟生成你的二创版本。</p>
-    <div class="actions">
-      <button class="btn primary" id="copy-prompt" type="button">一键复制豆包复刻提示词</button>
-      <a class="btn" href="https://github.com/sh-lsy/creative-portfolio/blob/main/DOUBAO_GUIDE.md">完整小白指南</a>
+  <section class="hub">
+    <div class="panel">
+      <div>
+        <h3>✦ 方式一：发给豆包网页版二创（提示词 + 参考图）</h3>
+        <p>V3 成品内嵌了 3D 模型、思源宋体与电影原声（5.12 MB），直接全文粘进对话框会被截断。按下面两步，3 秒把<strong>提示词 + 参考截图</strong>一起发给豆包：</p>
+        <div class="step-lbl">第 1 步 · 复制提示词（已内含参考图在线链接与仓库地址）</div>
+        <div class="actions">
+          <button class="btn primary" id="copy-prompt" type="button">① 一键复制豆包复刻提示词</button>
+          <a class="btn" href="https://github.com/sh-lsy/creative-portfolio/blob/main/DOUBAO_GUIDE.md">详细图文指南</a>
+        </div>
+        <div class="step-lbl">第 2 步 · 附上参考截图（桌面可一键复制直接 Ctrl+V，手机可保存或长按图片）</div>
+        <div class="shot-grid">
+          <div class="shot-card">
+            <img src="works/2026-12-star-rail-2027/previews/v3_cruise.jpg" alt="参考图 1：星环巡航">
+            <div class="shot-ops">
+              <button class="btn sm copy-img" type="button" data-src="works/2026-12-star-rail-2027/previews/v3_cruise.jpg" data-name="star-rail-2027-cruise.jpg">复制星环图</button>
+              <a class="btn sm" href="works/2026-12-star-rail-2027/previews/v3_cruise.jpg" download="star-rail-2027-cruise.jpg">保存本地</a>
+            </div>
+          </div>
+          <div class="shot-card">
+            <img src="works/2026-12-star-rail-2027/previews/v3_wish.jpg" alt="参考图 2：零点焰火祝词">
+            <div class="shot-ops">
+              <button class="btn sm copy-img" type="button" data-src="works/2026-12-star-rail-2027/previews/v3_wish.jpg" data-name="star-rail-2027-wish.jpg">复制焰火图</button>
+              <a class="btn sm" href="works/2026-12-star-rail-2027/previews/v3_wish.jpg" download="star-rail-2027-wish.jpg">保存本地</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div>
+        <h3>✦ 方式二：让豆包 / AI 拉取仓库本地运行魔改</h3>
+        <p>本仓库采用 <strong>MIT 开源</strong>：拉取后直接双击 <code>v3/index.html</code> 即可离线完整体验（内含全部 3D 模型、字体与原声）；目录内同时附带精简模块化源码 <code>src/</code> 与重编译脚本，让豆包 / Trae / Cursor 直接改代码再打包！</p>
+        <div class="code-box">git clone https://github.com/sh-lsy/creative-portfolio.git
+# 直接玩：双击 works/2026-12-star-rail-2027/v3/index.html
+# 改源码重编：cd works/2026-12-star-rail-2027 && npm i && npm run build</div>
+      </div>
+      <div class="actions">
+        <button class="btn primary" id="copy-repo-prompt" type="button">🚀 一键复制「拉取仓库本地魔改」给豆包</button>
+        <button class="btn" id="copy-clone" type="button">复制 git clone 命令</button>
+      </div>
     </div>
   </section>
 
   <footer>
-    <span>Hosted on GitHub Pages · <a href="https://github.com/sh-lsy/creative-portfolio">github.com/sh-lsy/creative-portfolio</a></span>
+    <span>Hosted on GitHub Pages · <a href="https://github.com/sh-lsy/creative-portfolio">github.com/sh-lsy/creative-portfolio</a> · 开源创意作品持续更新</span>
   </footer>
 </div>
-<div id="toast">已复制豆包提示词，附上预览图一起发给豆包即可 ✨</div>
+<div id="toast">已复制 ✨</div>
 <script>
+const REPO_URL = 'https://github.com/sh-lsy/creative-portfolio';
+const REF_IMG_1 = 'https://sh-lsy.github.io/creative-portfolio/works/2026-12-star-rail-2027/previews/v3_cruise.jpg';
+const REF_IMG_2 = 'https://sh-lsy.github.io/creative-portfolio/works/2026-12-star-rail-2027/previews/v3_wish.jpg';
+
 const PROMPT = `请帮我写一个单文件 HTML（包含全部 CSS 与 JavaScript，双击即可在电脑和手机浏览器里离线打开运行，不要拆分多个文件）。
 
-主题：《星轨雪国列车 · 开往 2027》（参考我上传的截图风格）。
-视觉与配色要求（高级感，不要廉价彩虹）：
-- 底色用深邃墨蓝黑（#05070F），不要发灰紫雾。
-- 唯一暖主光是香槟金（#F3D9A4 / #E8C27A），冰白（#EAF2FF）作辅色，霜玫只做极少点缀。
+主题：《星轨雪国列车 · 开往 2027》（参考我上传的截图，或参考在线效果预览：${REF_IMG_1} 与 ${REF_IMG_2} ，开源原型仓库：${REPO_URL}）。
+视觉与配色要求（空灵梦幻高级感，不要廉价彩虹）：
+- 底色用深邃墨蓝黑（#05070F），冷月银蓝微闪雪地与柔和极光，不要发灰紫雾也不要偏厚重暖橙。
+- 香槟金（#F3D9A4 / #E8C27A）作克制点缀光，冰白（#EAF2FF）作梦幻主辉，霜玫只做极少点缀。
 - 中文标题和祝福语用衬线字体（Noto Serif SC / Songti SC），英文用 Georgia / Bodoni 风格并拉宽字距。
 
 核心交互与节奏：
 1. 开场：烫金复古登车牌（2026 暮雪总站 → 2027 璀璨星海），点击「盖章启程」后伴随蒸汽汽笛、轮轨声与蓬松蒸汽云雾进入星空。
-2. 主舞台：中央旋转的双旋臂香槟金星环 + 环心大号鎏金衬线数字「2027」+ 暖窗发光列车沿弧线驶向星环（点击列车可鸣笛吐汽）。
+2. 主舞台：中央旋转的双旋臂香槟金星环 + 极细星盘刻度丝线 + 环心大号鎏金衬线数字「2027」+ 暖窗发光列车沿弧线驶向星环（点击列车可鸣笛吐汽）。
 3. 零点跨年仪式（进入后自动播放一次，底部按钮可「再许一愿」重播）：屏息 1.5 秒压暗环境 → 10 到 1 倒数且星环心跳回弹 → 归零瞬间「2026」碎成金尘重组为「2027」→ 白金光环扩散 + 四周绽放香槟金锦冠金柳与冰白闪尾烟花 → 金色箔片缓缓飘落并逐字描金浮现祝福语：「2027，愿你所行皆坦途，所望皆星海。」
-4. 交互彩蛋与定制：拖拽视角、轻点夜空放烟花、顶部北极星点击触发流星雨、支持上传自定义背景音乐与回忆照片，底部极简只留一颗主按钮，兼容手机竖屏与电脑横屏。`;
+4. 交互彩蛋与定制：拖拽视角、轻点夜空放烟花、顶部北极星点击触发流星雨、右上角支持上传本地背景音乐和回忆照片一键导出，底部极简只留一颗主按钮，兼容手机竖屏与电脑横屏。`;
 
-document.getElementById('copy-prompt').addEventListener('click', async () => {
+const REPO_PROMPT = `请帮我拉取这个 MIT 开源创意作品集仓库并在本地运行与魔改《星轨雪国列车 · 开往 2027》：
+仓库地址：${REPO_URL}.git
+
+请按以下步骤协助我：
+1. 拉取仓库到本地：git clone ${REPO_URL}.git
+2. 直接体验成品：进入 works/2026-12-star-rail-2027/v3/index.html（单文件离线版，已内嵌全部 3D 模型、思源宋体与电影原声，用浏览器直接打开即可，点右上角 ATELIER 可改字、传照片和自定义背景音乐）。
+3. 如果我要魔改代码逻辑：请阅读 works/2026-12-star-rail-2027/src/ 下的模块化源码（core/world.js、core/audio.js、core/fx.js、core/main.js、template.html），按我的需求修改后，在 works/2026-12-star-rail-2027 目录执行 npm install && npm run build 自动重新打包生成可离线双击的单文件 v3/index.html（脚本会自动复用原 HTML 中的 3D 模型、字体与默认配乐）。
+
+我想先做的魔改需求是：【在这里写你的想法，例如：把 2027 改成 2028 / 换极光翠配色 / 加一个表白彩蛋】`;
+
+const toastEl = document.getElementById('toast');
+let toastTimer = null;
+function showToast(msg) {
+  toastEl.textContent = msg;
+  toastEl.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove('on'), 3200);
+}
+
+async function copyText(text, okMsg) {
   try {
-    await navigator.clipboard.writeText(PROMPT);
+    await navigator.clipboard.writeText(text);
   } catch (e) {
     const ta = document.createElement('textarea');
-    ta.value = PROMPT; document.body.appendChild(ta); ta.select();
+    ta.value = text; document.body.appendChild(ta); ta.select();
     document.execCommand('copy'); ta.remove();
   }
-  const t = document.getElementById('toast');
-  t.classList.add('on');
-  setTimeout(() => t.classList.remove('on'), 2800);
+  showToast(okMsg);
+}
+
+document.getElementById('copy-prompt').addEventListener('click', () => {
+  copyText(PROMPT, '已复制提示词！接着点下方「复制星环图/焰火图」直接 Ctrl+V 贴进豆包 ✨');
+});
+document.getElementById('copy-repo-prompt').addEventListener('click', () => {
+  copyText(REPO_PROMPT, '已复制仓库拉取魔改指令，直接发给豆包 / Trae / Cursor 即可 🚀');
+});
+document.getElementById('copy-clone').addEventListener('click', () => {
+  copyText(`git clone ${REPO_URL}.git`, '已复制 git clone 命令 ✨');
+});
+
+async function copyImageAsPng(src, filename) {
+  try {
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    await new Promise((res, rej) => { img.onload = res; img.onerror = rej; img.src = src; });
+    const cv = document.createElement('canvas');
+    cv.width = img.naturalWidth; cv.height = img.naturalHeight;
+    cv.getContext('2d').drawImage(img, 0, 0);
+    const blob = await new Promise((res) => cv.toBlob(res, 'image/png'));
+    if (navigator.clipboard && window.ClipboardItem && blob) {
+      await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+      showToast('截图已复制到剪贴板！去豆包输入框直接 Ctrl+V 粘贴即可 🖼️');
+      return;
+    }
+    throw new Error('clipboard image unsupported');
+  } catch (e) {
+    // 手机浏览器不支持写图片剪贴板时自动触发保存
+    const a = document.createElement('a');
+    a.href = src; a.download = filename || 'preview.jpg';
+    document.body.appendChild(a); a.click(); a.remove();
+    showToast('当前浏览器不支持直接复制图片，已为你下载到本地，选图发豆包即可 📥');
+  }
+}
+
+document.querySelectorAll('.copy-img').forEach((btn) => {
+  btn.addEventListener('click', () => copyImageAsPng(btn.dataset.src, btn.dataset.name));
 });
 </script>
 </body>
